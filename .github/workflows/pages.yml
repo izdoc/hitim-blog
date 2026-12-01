@@ -21,14 +21,13 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - name: Configure Pages
-        id: pages
         uses: actions/configure-pages@v5
         with:
           enablement: true
-      - name: Build site
-        run: python scripts/build.py --base-url "${{ steps.pages.outputs.base_path }}" --site-url "${{ steps.pages.outputs.origin }}"
+      - name: Build site for the custom domain
+        run: python scripts/build.py --base-url "" --site-url https://wiki.hitim.blog
       - name: Check output
-        run: python scripts/check.py
+        run: python scripts/check.py --base-url ""
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
