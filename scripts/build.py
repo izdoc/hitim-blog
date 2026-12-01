@@ -102,7 +102,16 @@ for name in ('cv', 'who-am-i'):
     write(f'{name}/index.html', str(site_template(name)))
 
 entries=[]
-network_section = 'network-fundamentals-wiki/'
+wiki_collections = {
+    'network-fundamentals-wiki': (
+        'Network Fundamentals Wiki',
+        'Learn networking from the ground up, from IP addressing and routing to Windows Server networking. Includes hands-on labs and review questions.',
+    ),
+    'network-security-wiki': (
+        'Network Security Wiki',
+        'Study secure network design, defensive monitoring and hardening, with practical labs and review questions.',
+    ),
+}
 for f in sorted((ROOT/'wiki').rglob('*.md')):
     if f.name.startswith('_'): continue
     text=f.read_text(encoding='utf-8')
@@ -122,13 +131,15 @@ for f in sorted((ROOT/'wiki').rglob('*.md')):
             except ValueError: continue
             link['href']='__BASE__/wiki/'+quote(rel)+'/'+('#'+anchor if sep else '')
     body = '<div class="wiki-article-body">'+str(soup)+'</div>'
-    if slug.startswith(network_section):
+    section, _, article = slug.partition('/')
+    if section in wiki_collections:
+        collection_title, _ = wiki_collections[section]
         breadcrumb = '<a href="__BASE__/wiki/">Wiki</a>'
-        if slug != network_section+'README':
-            breadcrumb += ' / <a href="__BASE__/wiki/'+network_section+'README/">Network Fundamentals Wiki</a>'
+        if article != 'README':
+            breadcrumb += f' / <a href="__BASE__/wiki/{section}/README/">{html.escape(collection_title)}</a>'
         shell(title, body, path, breadcrumb, content_lang='vi')
-        if slug == network_section+'README':
-            entries.append(('Network Fundamentals Wiki', slug))
+        if article == 'README':
+            entries.append((collection_title, slug))
     else:
         shell(title, body, path)
         entries.append((title,slug))
@@ -136,18 +147,15 @@ for f in sorted((ROOT/'wiki').rglob('*.md')):
 wiki_cards = []
 for title, slug in sorted(entries, key=lambda entry: entry[1] == 'bat-dau'):
     path = '__BASE__/wiki/' + quote(slug) + '/'
-    label, description, action = {
-        network_section+'README': (
-            'Learning path · Vietnamese',
-            'Learn networking from the ground up, from IP addressing and routing to Windows Server networking. Includes hands-on labs and review questions.',
-            'Open learning path',
-        ),
-        'bat-dau': (
-            'Contributor guide',
-            'Learn how to write, link and publish Wiki articles from Markdown files in this repository.',
-            'Read the guide',
-        ),
-    }.get(slug, ('Wiki article', '', 'Read article'))
+    collection = wiki_collections.get(slug.split('/', 1)[0])
+    if collection:
+        label, description, action = 'Learning path · Vietnamese', collection[1], 'Open learning path'
+    elif slug == 'bat-dau':
+        label = 'Contributor guide'
+        description = 'Learn how to write, link and publish Wiki articles from Markdown files in this repository.'
+        action = 'Read the guide'
+    else:
+        label, description, action = 'Wiki article', '', 'Read article'
     summary = f'<p class="wiki-card-summary">{html.escape(description)}</p>' if description else ''
     wiki_cards.append(
         '<li class="wiki-index-card">'
