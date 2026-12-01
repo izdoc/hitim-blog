@@ -52,6 +52,7 @@ def shell(title, body, path, breadcrumb='<a href="__BASE__/wiki/">Wiki</a>', con
     main = soup.find('main')
     main.clear()
     if index_page:
+        main['class'].append('wiki-index-main')
         fragment = BeautifulSoup(body, 'html.parser')
         soup.select_one('#wp-skip-link')['href'] = '#wp--skip-link--target'
     else:
@@ -202,20 +203,18 @@ for title, slug in sorted(entries, key=lambda entry: entry[1] == 'bat-dau'):
     path = '__BASE__/wiki/' + quote(slug) + '/'
     collection = wiki_collections.get(slug.split('/', 1)[0])
     if collection:
-        label, description, action = 'Learning path · Vietnamese', collection[1], 'Open learning path'
+        label, description = 'Learning path · Vietnamese', collection[1]
     elif slug == 'bat-dau':
         label = 'Contributor guide'
         description = 'Learn how to write, link and publish Wiki articles from Markdown files in this repository.'
-        action = 'Read the guide'
     else:
-        label, description, action = 'Wiki article', '', 'Read article'
+        label, description = 'Wiki article', ''
     summary = f'<p class="wiki-card-summary">{html.escape(description)}</p>' if description else ''
     wiki_cards.append(
         '<li class="wiki-index-card">'
         f'<p class="wiki-card-label">{html.escape(label)}</p>'
         f'<h3><a href="{path}">{html.escape(title)}</a></h3>'
-        f'{summary}<p class="wiki-card-action">{html.escape(action)}</p>'
-        '</li>'
+        f'{summary}</li>'
     )
 wiki_index = (ROOT/'templates/wiki-index.html').read_text(encoding='utf-8')
 shell('Wiki', wiki_index.replace('<!-- WIKI_CARDS -->', ''.join(wiki_cards)), 'wiki/', index_page=True)
