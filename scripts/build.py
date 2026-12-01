@@ -46,12 +46,16 @@ def site_template(name):
         listing.append(BeautifulSoup(recent_posts, 'html.parser'))
     return soup
 
-def shell(title, body, path, breadcrumb='<a href="__BASE__/wiki/">Wiki</a>', content_lang=None):
+def shell(title, body, path, breadcrumb='<a href="__BASE__/wiki/">Wiki</a>', content_lang=None, index_page=False):
     soup = site_template('cv')
     soup.title.string = title + ' – Tim Nguyen'
     main = soup.find('main')
     main.clear()
-    fragment = BeautifulSoup('<article class="wiki-content"><p class="wiki-breadcrumb">'+breadcrumb+'</p><h1>'+html.escape(title)+'</h1>'+body+'</article>', 'html.parser')
+    if index_page:
+        fragment = BeautifulSoup(body, 'html.parser')
+        soup.select_one('#wp-skip-link')['href'] = '#wp--skip-link--target'
+    else:
+        fragment = BeautifulSoup('<article class="wiki-content"><p class="wiki-breadcrumb">'+breadcrumb+'</p><h1>'+html.escape(title)+'</h1>'+body+'</article>', 'html.parser')
     if content_lang:
         fragment.h1['lang'] = content_lang
         fragment.select_one('.wiki-article-body')['lang'] = content_lang
@@ -129,8 +133,32 @@ for f in sorted((ROOT/'wiki').rglob('*.md')):
     else:
         shell(title, body, path)
         entries.append((title,slug))
-listing='<p>Tim’s notes, learning resources and technical knowledge.</p><ul class="wiki-list">'+''.join('<li><a href="__BASE__/wiki/'+quote(slug)+'/">'+html.escape(title)+'</a></li>' for title,slug in entries)+'</ul>'
-shell('Wiki',listing,'wiki/')
+
+wiki_cards = []
+for title, slug in sorted(entries, key=lambda entry: entry[1] == 'bat-dau'):
+    path = '__BASE__/wiki/' + quote(slug) + '/'
+    label, description, action = {
+        network_section+'README': (
+            'Learning path · Vietnamese',
+            'Learn networking from the ground up, from IP addressing and routing to Windows Server networking. Includes hands-on labs and review questions.',
+            'Open learning path',
+        ),
+        'bat-dau': (
+            'Contributor guide',
+            'Learn how to write, link and publish Wiki articles from Markdown files in this repository.',
+            'Read the guide',
+        ),
+    }.get(slug, ('Wiki article', '', 'Read article'))
+    summary = f'<p class="wiki-card-summary">{html.escape(description)}</p>' if description else ''
+    wiki_cards.append(
+        '<li class="wiki-index-card">'
+        f'<p class="wiki-card-label">{html.escape(label)}</p>'
+        f'<h3><a href="{path}">{html.escape(title)}</a></h3>'
+        f'{summary}<p class="wiki-card-action">{html.escape(action)}</p>'
+        '</li>'
+    )
+wiki_index = (ROOT/'templates/wiki-index.html').read_text(encoding='utf-8')
+shell('Wiki', wiki_index.replace('<!-- WIKI_CARDS -->', ''.join(wiki_cards)), 'wiki/', index_page=True)
 shell('Page not found','<p>The page you are looking for could not be found. <a href="__BASE__/">Back to Home</a>.</p>','404/')
 shutil.copyfile(out/'404/index.html',out/'404.html')
 (out/'.nojekyll').touch()
