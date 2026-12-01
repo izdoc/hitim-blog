@@ -1,7 +1,8 @@
 """Build the WordPress snapshots and Markdown wiki as a static GitHub Pages site."""
+from datetime import date
 from pathlib import Path
-import argparse, shutil, html, re, json
-from urllib.parse import quote
+import argparse, shutil, html, re
+from urllib.parse import quote, urlsplit, urlunsplit
 import markdown
 from bs4 import BeautifulSoup
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,24 +16,83 @@ out = ROOT / 'dist'
 if out.exists(): shutil.rmtree(out)
 out.mkdir()
 shutil.copytree(ROOT / 'assets', out / 'assets')
+
+posts_dir = ROOT / 'posts'
+posts = []
+for source in sorted(posts_dir.glob('*.md'), reverse=True):
+    if source.name.startswith('_'):
+        continue
+    match = re.fullmatch(r'(\d{4}-\d{2}-\d{2})-([a-z0-9]+(?:-[a-z0-9]+)*)', source.stem)
+    title, _, body = source.read_text(encoding='utf-8').partition('\n')
+    if not match or not title.startswith('# ') or not title[2:].strip():
+        raise ValueError(f'{source.name}: expected YYYY-MM-DD-slug.md and a # Title on the first line')
+    published = date.fromisoformat(match[1])
+    path = f'{published:%Y/%m/%d}/{match[2]}/'
+    posts.append((source, published, path, title[2:].strip(), body))
+
+post_routes = {source: path for source, _, path, _, _ in posts}
+recent_posts = ''.join(
+    f'<li><a class="wp-block-latest-posts__post-title" href="__BASE__/{path}">{html.escape(title)}</a></li>'
+    for _, _, path, title, _ in posts[:5]
+)
 def write(path, text):
     target = out / path
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(text.replace('__BASE__', base).replace('__SITE__', site), encoding='utf-8')
-for name, dest in [('home','index.html'),('cv','cv/index.html'),('who-am-i','who-am-i/index.html')]:
-    write(dest, (ROOT / 'templates' / (name + '.html')).read_text())
+def site_template(name):
+    soup = BeautifulSoup((ROOT / 'templates' / (name + '.html')).read_text(), 'html.parser')
+    for listing in soup.select('.wp-block-latest-posts__list'):
+        listing.clear()
+        listing.append(BeautifulSoup(recent_posts, 'html.parser'))
+    return soup
 
-def shell(title, body, path):
-    soup = BeautifulSoup((ROOT/'templates/cv.html').read_text(), 'html.parser')
+def shell(title, body, path, breadcrumb='<a href="__BASE__/wiki/">Wiki</a>'):
+    soup = site_template('cv')
     soup.title.string = title + ' – Tim Nguyen'
     main = soup.find('main')
     main.clear()
-    fragment = BeautifulSoup('<article class="wiki-content"><p class="wiki-breadcrumb"><a href="__BASE__/wiki/">Wiki</a></p><h1>'+html.escape(title)+'</h1>'+body+'</article>', 'html.parser')
+    fragment = BeautifulSoup('<article class="wiki-content"><p class="wiki-breadcrumb">'+breadcrumb+'</p><h1>'+html.escape(title)+'</h1>'+body+'</article>', 'html.parser')
     main.append(fragment)
     for tag in soup.select('meta[property="og:title"]'): tag['content'] = title
     for tag in soup.select('meta[property="og:url"]'): tag['content'] = '__SITE__/' + path
     for tag in soup.select('meta[name="description"], meta[property="og:description"]'): tag.decompose()
     write(path+'index.html', str(soup))
+
+home = site_template('home')
+feed = home.select_one('.wp-block-post-template')
+for source, published, path, title, body in posts:
+    rendered = BeautifulSoup(markdown.markdown(body, extensions=['tables', 'fenced_code', 'toc', 'sane_lists']), 'html.parser')
+    for node in rendered.select('a[href], img[src]'):
+        attr = 'href' if node.name == 'a' else 'src'
+        url = urlsplit(node[attr])
+        if not url.path or url.scheme or url.netloc or url.path.startswith('/'):
+            continue
+        target = (source.parent / url.path).resolve()
+        if target in post_routes:
+            path_to_target = post_routes[target]
+        elif target.is_relative_to(ROOT / 'assets'):
+            path_to_target = quote(target.relative_to(ROOT).as_posix())
+        else:
+            continue
+        node[attr] = urlunsplit(('', '', '__BASE__/' + path_to_target, url.query, url.fragment))
+    display_date = f'{published.day} Tháng {published.month}, {published.year}'
+    time = f'<time datetime="{published.isoformat()}">{display_date}</time>'
+    shell(title, f'<div class="wp-block-post-date">{time}</div>{rendered}', path,
+          '<a href="__BASE__/">Home</a>')
+    first_paragraph = rendered.find('p')
+    excerpt = first_paragraph.get_text(' ', strip=True) if first_paragraph else ''
+    if len(excerpt) > 260:
+        excerpt = excerpt[:260].rsplit(' ', 1)[0] + '…'
+    feed.append(BeautifulSoup(
+        f'<li class="wp-block-post"><article class="post-preview">'
+        f'<h2 class="wp-block-post-title has-2-x-large-font-size">'
+        f'<a href="__BASE__/{path}">{html.escape(title)}</a></h2>'
+        f'<div class="wp-block-post-date">{time}</div>'
+        f'<p>{html.escape(excerpt)}</p><p><a href="__BASE__/{path}">Đọc bài viết</a></p>'
+        '</article></li>', 'html.parser'))
+write('index.html', str(home))
+for name in ('cv', 'who-am-i'):
+    write(f'{name}/index.html', str(site_template(name)))
 
 entries=[]
 for f in sorted((ROOT/'wiki').rglob('*.md')):
@@ -63,4 +123,4 @@ shutil.copyfile(out/'404/index.html',out/'404.html')
 (out/'.nojekyll').touch()
 # Keep downloadable originals alongside rendered pages.
 shutil.copytree(ROOT/'wiki',out/'wiki-source')
-print(f'Built 3 original pages and {len(entries)} Markdown article(s) at {out}; base={base!r}')
+print(f'Built 3 site pages, {len(posts)} blog posts and {len(entries)} wiki articles at {out}; base={base!r}')
