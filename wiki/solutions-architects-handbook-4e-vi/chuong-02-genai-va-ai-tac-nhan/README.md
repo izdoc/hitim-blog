@@ -13,3 +13,5 @@ Bản dịch nháp đã đi qua các mục của chương, đang chờ biên t�
 5. [Lựa chọn cách tiếp cận AI và so sánh các mô hình ứng dụng](05-lua-chon-va-so-sanh.md)
 
 Hình minh họa giữ ảnh gốc, có chú thích và bản dịch nhãn bằng tiếng Việt. Thuật ngữ, tên dịch vụ và số hình, bảng được giữ để đối chiếu.
+
+[Chương tiếp theo — Các nguyên tắc thiết kế kiến trúc giải pháp](../chuong-03-nguyen-tac-thiet-ke-kien-truc/README.md)

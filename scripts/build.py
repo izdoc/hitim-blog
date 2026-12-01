@@ -118,7 +118,7 @@ entries=[]
 wiki_collections = {
     'solutions-architects-handbook-4e-vi': (
         'Solutions Architect’s Handbook',
-        'Read the first two chapters in Vietnamese, covering the role of solutions architects and architectures for generative and agentic AI.',
+        'Read the first three chapters in Vietnamese, covering the role of solutions architects, generative and agentic AI, and solution architecture design principles.',
     ),
     'securities-wiki': (
         'Securities Wiki',
