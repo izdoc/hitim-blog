@@ -121,8 +121,7 @@ for f in sorted((ROOT/'wiki').rglob('*.md')):
             try: rel=dest.relative_to(ROOT/'wiki').with_suffix('').as_posix()
             except ValueError: continue
             link['href']='__BASE__/wiki/'+quote(rel)+'/'+('#'+anchor if sep else '')
-    edit='https://github.com/izdoc/hitim-blog/edit/main/wiki/'+quote(f.relative_to(ROOT/'wiki').as_posix())
-    body = '<div class="wiki-article-body">'+str(soup)+'</div><hr><p><a href="'+edit+'">Edit this page on GitHub</a></p>'
+    body = '<div class="wiki-article-body">'+str(soup)+'</div>'
     if slug.startswith(network_section):
         breadcrumb = '<a href="__BASE__/wiki/">Wiki</a>'
         if slug != network_section+'README':
@@ -162,6 +161,4 @@ shell('Wiki', wiki_index.replace('<!-- WIKI_CARDS -->', ''.join(wiki_cards)), 'w
 shell('Page not found','<p>The page you are looking for could not be found. <a href="__BASE__/">Back to Home</a>.</p>','404/')
 shutil.copyfile(out/'404/index.html',out/'404.html')
 (out/'.nojekyll').touch()
-# Keep downloadable originals alongside rendered pages.
-shutil.copytree(ROOT/'wiki',out/'wiki-source')
 print(f'Built 3 site pages, {len(posts)} blog posts and {len(entries)} entries on the Wiki index at {out}; base={base!r}')

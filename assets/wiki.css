@@ -36,18 +36,6 @@
 .wiki-index-header p,
 .wiki-card-summary { color: var(--wiki-muted); }
 
-.wiki-index .wiki-source-link {
-  background: #fff;
-  border: 1px solid var(--wiki-border);
-  border-radius: 0.5rem;
-  color: inherit;
-  display: inline-block;
-  font-size: 0.95rem;
-  font-weight: 600;
-  padding: 0.5rem 0.85rem;
-  text-decoration: none;
-}
-
 .wiki-index-grid {
   display: grid;
   gap: 1rem;
