@@ -1,7 +1,5 @@
 # Solutions Architect’s Handbook — Tổng quan
 
-Wiki này giới thiệu cách một kiến trúc sư giải pháp đi từ bài toán nghiệp vụ đến phương án thiết kế có thể triển khai. Ba chương đầu lần lượt giới thiệu vai trò của kiến trúc sư trong tổ chức, cách xây dựng ứng dụng với AI tạo sinh và AI tác nhân, rồi đến các nguyên tắc giúp hệ thống đáp ứng yêu cầu về hiệu năng, độ tin cậy và bảo mật.
-
 ## Mục lục
 
 1. [Kiến trúc sư giải pháp trong tổ chức](chuong-01-kien-truc-su-trong-to-chuc/README.md)
