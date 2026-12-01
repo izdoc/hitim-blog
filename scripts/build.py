@@ -46,12 +46,15 @@ def site_template(name):
         listing.append(BeautifulSoup(recent_posts, 'html.parser'))
     return soup
 
-def shell(title, body, path, breadcrumb='<a href="__BASE__/wiki/">Wiki</a>'):
+def shell(title, body, path, breadcrumb='<a href="__BASE__/wiki/">Wiki</a>', content_lang=None):
     soup = site_template('cv')
     soup.title.string = title + ' – Tim Nguyen'
     main = soup.find('main')
     main.clear()
     fragment = BeautifulSoup('<article class="wiki-content"><p class="wiki-breadcrumb">'+breadcrumb+'</p><h1>'+html.escape(title)+'</h1>'+body+'</article>', 'html.parser')
+    if content_lang:
+        fragment.h1['lang'] = content_lang
+        fragment.select_one('.wiki-article-body')['lang'] = content_lang
     main.append(fragment)
     for tag in soup.select('meta[property="og:title"]'): tag['content'] = title
     for tag in soup.select('meta[property="og:url"]'): tag['content'] = '__SITE__/' + path
@@ -95,6 +98,7 @@ for name in ('cv', 'who-am-i'):
     write(f'{name}/index.html', str(site_template(name)))
 
 entries=[]
+network_section = 'network-fundamentals-wiki/'
 for f in sorted((ROOT/'wiki').rglob('*.md')):
     if f.name.startswith('_'): continue
     text=f.read_text(encoding='utf-8')
@@ -114,8 +118,17 @@ for f in sorted((ROOT/'wiki').rglob('*.md')):
             except ValueError: continue
             link['href']='__BASE__/wiki/'+quote(rel)+'/'+('#'+anchor if sep else '')
     edit='https://github.com/izdoc/hitim-blog/edit/main/wiki/'+quote(f.relative_to(ROOT/'wiki').as_posix())
-    shell(title, str(soup)+'<hr><p><a href="'+edit+'">Edit this page on GitHub</a></p>',path)
-    entries.append((title,slug))
+    body = '<div class="wiki-article-body">'+str(soup)+'</div><hr><p><a href="'+edit+'">Edit this page on GitHub</a></p>'
+    if slug.startswith(network_section):
+        breadcrumb = '<a href="__BASE__/wiki/">Wiki</a>'
+        if slug != network_section+'README':
+            breadcrumb += ' / <a href="__BASE__/wiki/'+network_section+'README/">Network Fundamentals Wiki</a>'
+        shell(title, body, path, breadcrumb, content_lang='vi')
+        if slug == network_section+'README':
+            entries.append(('Network Fundamentals Wiki', slug))
+    else:
+        shell(title, body, path)
+        entries.append((title,slug))
 listing='<p>Tim’s notes, learning resources and technical knowledge.</p><ul class="wiki-list">'+''.join('<li><a href="__BASE__/wiki/'+quote(slug)+'/">'+html.escape(title)+'</a></li>' for title,slug in entries)+'</ul>'
 shell('Wiki',listing,'wiki/')
 shell('Page not found','<p>The page you are looking for could not be found. <a href="__BASE__/">Back to Home</a>.</p>','404/')
@@ -123,4 +136,4 @@ shutil.copyfile(out/'404/index.html',out/'404.html')
 (out/'.nojekyll').touch()
 # Keep downloadable originals alongside rendered pages.
 shutil.copytree(ROOT/'wiki',out/'wiki-source')
-print(f'Built 3 site pages, {len(posts)} blog posts and {len(entries)} wiki articles at {out}; base={base!r}')
+print(f'Built 3 site pages, {len(posts)} blog posts and {len(entries)} entries on the Wiki index at {out}; base={base!r}')
