@@ -116,6 +116,10 @@ for name in ('cv', 'who-am-i'):
 
 entries=[]
 wiki_collections = {
+    'securities-wiki': (
+        'Securities Wiki',
+        'Explore Vietnam’s securities markets, trading workflows, brokerage operations and system architecture, with workshops and practical exercises.',
+    ),
     'database-wiki': (
         'Database Engineering Wiki',
         'Explore data modeling, transactions, SQL performance, security and database operations, with financial-domain examples and SQL Server labs.',
@@ -132,7 +136,15 @@ wiki_collections = {
 wiki_files = sorted(f for f in (ROOT/'wiki').rglob('*') if f.suffix in {'.md', '.sql'})
 for f in wiki_files:
     if f.name.startswith('_'): continue
+    relative = f.relative_to(ROOT/'wiki')
+    if relative.parts[0] == 'securities-wiki' and (
+        f.name in {'AGENTS.md', 'CONTRIBUTING.md', 'CHANGELOG.md'}
+        or any(part in {'skills', 'templates'} for part in relative.parts[1:-1])
+    ):
+        continue
     text=f.read_text(encoding='utf-8')
+    if relative.as_posix() == 'securities-wiki/README.md':
+        text = re.sub(r'^## Source dự án\n.*?(?=^## Giới hạn và cập nhật)', '', text, flags=re.M|re.S)
     title_match=re.search(r'^#\s+(.+)$',text,re.M)
     title=title_match[1] if title_match else f.stem.replace('-',' ').title()
     text=re.sub(r'^#\s+.+\n?', '', text, count=1, flags=re.M)
@@ -147,6 +159,9 @@ for f in wiki_files:
     # Markdown links are resolved relative to the source .md file.
     for link in soup.select('a[href]'):
         href=link['href']; target, sep, anchor=href.partition('#')
+        if relative.parts[0] == 'securities-wiki' and target == 'CHANGELOG.md':
+            link.unwrap()
+            continue
         if target.endswith(('.md', '.sql')) and '://' not in target:
             dest=(f.parent/target).resolve()
             try: rel=dest.relative_to(ROOT/'wiki').with_suffix('').as_posix()
