@@ -75,3 +75,76 @@
 .wiki-card-label { color: var(--wiki-muted); font-size: 0.9rem; margin: 0 0 0.65rem; }
 .wiki-card-summary { margin: 0.75rem 0 1.25rem; }
 .wiki-card-action { color: var(--wiki-link); font-size: 0.95rem; font-weight: 600; margin: auto 0 0; }
+
+.about-page {
+  --about-ink: #1f2328;
+  --about-muted: #505a65;
+  --about-line: #d0d7de;
+  --about-accent: #164f96;
+  color: var(--about-ink);
+  font-size: 1rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+  padding-block: clamp(1.5rem, 4vw, 3rem);
+}
+
+.about-hero {
+  align-items: start;
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  grid-template-columns: minmax(0, 1fr) minmax(10rem, 30%);
+}
+
+.about-page h1,
+.about-page h2,
+.about-page h3 {
+  color: var(--about-ink);
+  line-height: 1.25;
+  margin: 0;
+}
+
+.about-page h1 { font-size: clamp(2.4rem, 5vw, 3.75rem); letter-spacing: -0.03em; }
+.about-page h2 { font-size: clamp(1.5rem, 3vw, 1.9rem); }
+.about-page h3 { font-size: 1.125rem; }
+.about-page p { margin: 0.75rem 0 0; }
+.about-page .about-eyebrow { color: var(--about-muted); font-size: 0.95rem; margin: 0 0 0.65rem; }
+.about-page .about-role { color: var(--about-accent); font-size: 1.15rem; font-weight: 600; }
+.about-page .about-lead { font-size: 1.15rem; margin-top: 1.5rem; }
+.about-intro > p:last-of-type { color: var(--about-muted); }
+.about-portrait { margin: 0; }
+.about-portrait img { border-radius: 0.75rem; display: block; height: auto; width: 100%; }
+.about-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+
+.about-page .about-button {
+  background: var(--about-accent);
+  border: 1px solid var(--about-accent);
+  border-radius: 0.5rem;
+  color: #fff;
+  display: inline-block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.65rem 1rem;
+  text-decoration: none;
+}
+
+.about-page .about-button-secondary { background: #fff; border-color: var(--about-line); color: var(--about-ink); }
+.about-page a:focus-visible { outline: 2px solid var(--about-accent); outline-offset: 4px; }
+.about-page a:hover { text-decoration: underline; }
+.about-section { border-top: 1px solid var(--about-line); margin-top: 2.5rem; padding-top: 2rem; }
+.about-work-grid { display: grid; gap: 1.5rem 2rem; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 1.5rem; }
+.about-work-grid p,
+.about-writing > p,
+.about-connect > p { color: var(--about-muted); }
+.about-topics { margin: 1.5rem 0; }
+.about-topics > div { margin-bottom: 1rem; }
+.about-topics dt { font-weight: 600; }
+.about-topics dd { color: var(--about-muted); margin: 0.25rem 0 0; }
+.about-page .about-text-link { color: var(--about-accent); font-weight: 600; }
+.about-social-links { display: flex; flex-wrap: wrap; gap: 0.65rem 1.25rem; list-style: none; margin: 1.25rem 0 0; padding: 0; }
+.about-social-links a { color: var(--about-accent); font-weight: 600; }
+
+@media (max-width: 600px) {
+  .about-hero { grid-template-columns: minmax(0, 1fr); }
+  .about-portrait { grid-row: 1; max-width: 10rem; }
+  .about-work-grid { grid-template-columns: minmax(0, 1fr); }
+}
