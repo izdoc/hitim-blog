@@ -60,6 +60,19 @@ def shell(title, body, path, breadcrumb='<a href="__BASE__/wiki/">Wiki</a>', con
         fragment.h1['lang'] = content_lang
         fragment.select_one('.wiki-article-body')['lang'] = content_lang
     main.append(fragment)
+    if main.select('code.language-mermaid'):
+        script = soup.new_tag('script', type='module')
+        script.string = """
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.12.0/dist/mermaid.esm.min.mjs';
+for (const code of document.querySelectorAll('code.language-mermaid')) {
+    const diagram = document.createElement('div');
+    diagram.className = 'mermaid';
+    diagram.textContent = code.textContent;
+    code.parentElement.replaceWith(diagram);
+}
+mermaid.initialize({ startOnLoad: true, securityLevel: 'strict', theme: 'neutral' });
+"""
+        soup.body.append(script)
     for tag in soup.select('meta[property="og:title"]'): tag['content'] = title
     for tag in soup.select('meta[property="og:url"]'): tag['content'] = '__SITE__/' + path
     for tag in soup.select('meta[name="description"], meta[property="og:description"]'): tag.decompose()
@@ -103,6 +116,10 @@ for name in ('cv', 'who-am-i'):
 
 entries=[]
 wiki_collections = {
+    'database-wiki': (
+        'Database Engineering Wiki',
+        'Explore data modeling, transactions, SQL performance, security and database operations, with financial-domain examples and SQL Server labs.',
+    ),
     'network-fundamentals-wiki': (
         'Network Fundamentals Wiki',
         'Learn networking from the ground up, from IP addressing and routing to Windows Server networking. Includes hands-on labs and review questions.',
@@ -112,7 +129,8 @@ wiki_collections = {
         'Study secure network design, defensive monitoring and hardening, with practical labs and review questions.',
     ),
 }
-for f in sorted((ROOT/'wiki').rglob('*.md')):
+wiki_files = sorted(f for f in (ROOT/'wiki').rglob('*') if f.suffix in {'.md', '.sql'})
+for f in wiki_files:
     if f.name.startswith('_'): continue
     text=f.read_text(encoding='utf-8')
     title_match=re.search(r'^#\s+(.+)$',text,re.M)
@@ -120,12 +138,16 @@ for f in sorted((ROOT/'wiki').rglob('*.md')):
     text=re.sub(r'^#\s+.+\n?', '', text, count=1, flags=re.M)
     slug=f.relative_to(ROOT/'wiki').with_suffix('').as_posix()
     path='wiki/'+slug+'/'
-    rendered=markdown.markdown(text, extensions=['tables','fenced_code','toc','sane_lists'])
+    if f.suffix == '.sql':
+        title = f.name
+        rendered = '<pre><code class="language-sql">'+html.escape(f.read_text(encoding='utf-8'))+'</code></pre>'
+    else:
+        rendered=markdown.markdown(text, extensions=['tables','fenced_code','toc','sane_lists'])
     soup=BeautifulSoup(rendered,'html.parser')
     # Markdown links are resolved relative to the source .md file.
     for link in soup.select('a[href]'):
         href=link['href']; target, sep, anchor=href.partition('#')
-        if target.endswith('.md') and '://' not in target:
+        if target.endswith(('.md', '.sql')) and '://' not in target:
             dest=(f.parent/target).resolve()
             try: rel=dest.relative_to(ROOT/'wiki').with_suffix('').as_posix()
             except ValueError: continue
