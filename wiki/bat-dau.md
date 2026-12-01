@@ -1,22 +1,22 @@
-# Bắt đầu với Wiki
+# Getting started with the Wiki
 
-Đây là nơi lưu các bài Wiki của Tim, viết bằng **Markdown** và quản lý ngay trong repository `hitim-blog`.
+Tim’s Wiki articles are written in **Markdown** and stored in the `hitim-blog` repository.
 
-## Thêm bài mới
+## Add a new article
 
-1. Tạo file `.md` trong thư mục `wiki/`, ví dụ `wiki/dotnet/dependency-injection.md`.
-2. Dùng dòng đầu làm tiêu đề: `# Dependency Injection trong .NET`.
-3. Viết nội dung và commit vào nhánh `main`.
-4. GitHub Actions dựng lại website; bài mới tự xuất hiện trong mục **Wiki**.
+1. Create a `.md` file in `wiki/`, for example `wiki/dotnet/dependency-injection.md`.
+2. Start with a title, such as `# Dependency Injection in .NET`.
+3. Write the article and commit it to `main`.
+4. GitHub Actions rebuilds the website and adds the article to **Wiki**.
 
-Bài ví dụ trên có địa chỉ `/hitim-blog/wiki/dotnet/dependency-injection/`.
+This example will be available at `/hitim-blog/wiki/dotnet/dependency-injection/`.
 
-## Định dạng hỗ trợ
+## Supported formatting
 
-- Tiêu đề, danh sách, liên kết và hình ảnh.
-- Bảng Markdown.
-- Khối mã nguồn có tên ngôn ngữ.
-- Mục lục tự động bằng `[TOC]`.
+- Headings, lists, links and images.
+- Markdown tables.
+- Fenced code blocks with a language name.
+- An automatic table of contents using `[TOC]`.
 
 ```csharp
 public interface IWikiService
@@ -25,8 +25,8 @@ public interface IWikiService
 }
 ```
 
-## Liên kết giữa các bài
+## Links between articles
 
-Dùng đường dẫn tương đối đến file Markdown, chẳng hạn `[Bài tiếp theo](dotnet/dependency-injection.md)`. Trình dựng sẽ đổi sang đường dẫn website.
+Use a relative path to the Markdown file, such as `[Next article](dotnet/dependency-injection.md)`. The build script converts it to the article’s website address.
 
-Các bài Wiki cũ chưa được nhập vào thư mục này. Anh có thể đưa các file Markdown hiện có vào `wiki/`; giữ nguyên cấu trúc thư mục để tiện quản lý.
+To publish existing Wiki articles, copy their Markdown files into `wiki/` and keep their folder structure.

@@ -75,7 +75,7 @@ for source, published, path, title, body in posts:
         else:
             continue
         node[attr] = urlunsplit(('', '', '__BASE__/' + path_to_target, url.query, url.fragment))
-    display_date = f'{published.day} Tháng {published.month}, {published.year}'
+    display_date = f'{published.day} {published.strftime("%B")} {published.year}'
     time = f'<time datetime="{published.isoformat()}">{display_date}</time>'
     shell(title, f'<div class="wp-block-post-date">{time}</div>{rendered}', path,
           '<a href="__BASE__/">Home</a>')
@@ -88,7 +88,7 @@ for source, published, path, title, body in posts:
         f'<h2 class="wp-block-post-title has-2-x-large-font-size">'
         f'<a href="__BASE__/{path}">{html.escape(title)}</a></h2>'
         f'<div class="wp-block-post-date">{time}</div>'
-        f'<p>{html.escape(excerpt)}</p><p><a href="__BASE__/{path}">Đọc bài viết</a></p>'
+        f'<p>{html.escape(excerpt)}</p><p><a href="__BASE__/{path}">Read article</a></p>'
         '</article></li>', 'html.parser'))
 write('index.html', str(home))
 for name in ('cv', 'who-am-i'):
@@ -114,11 +114,11 @@ for f in sorted((ROOT/'wiki').rglob('*.md')):
             except ValueError: continue
             link['href']='__BASE__/wiki/'+quote(rel)+'/'+('#'+anchor if sep else '')
     edit='https://github.com/izdoc/hitim-blog/edit/main/wiki/'+quote(f.relative_to(ROOT/'wiki').as_posix())
-    shell(title, str(soup)+'<hr><p><a href="'+edit+'">Sửa bài này trên GitHub</a></p>',path)
+    shell(title, str(soup)+'<hr><p><a href="'+edit+'">Edit this page on GitHub</a></p>',path)
     entries.append((title,slug))
-listing='<p>Ghi chú, tài liệu học tập và kiến thức kỹ thuật của Tim.</p><ul class="wiki-list">'+''.join('<li><a href="__BASE__/wiki/'+quote(slug)+'/">'+html.escape(title)+'</a></li>' for title,slug in entries)+'</ul>'
+listing='<p>Tim’s notes, learning resources and technical knowledge.</p><ul class="wiki-list">'+''.join('<li><a href="__BASE__/wiki/'+quote(slug)+'/">'+html.escape(title)+'</a></li>' for title,slug in entries)+'</ul>'
 shell('Wiki',listing,'wiki/')
-shell('Không tìm thấy trang','<p>Trang anh tìm chưa tồn tại. <a href="__BASE__/">Về trang chủ</a>.</p>','404/')
+shell('Page not found','<p>The page you are looking for could not be found. <a href="__BASE__/">Back to Home</a>.</p>','404/')
 shutil.copyfile(out/'404/index.html',out/'404.html')
 (out/'.nojekyll').touch()
 # Keep downloadable originals alongside rendered pages.
