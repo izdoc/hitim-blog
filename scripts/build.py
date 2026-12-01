@@ -116,6 +116,10 @@ for name in ('cv', 'who-am-i'):
 
 entries=[]
 wiki_collections = {
+    'solutions-architects-handbook-4e-vi': (
+        'Solutions Architect’s Handbook',
+        'Read the first two chapters in Vietnamese, covering the role of solutions architects and architectures for generative and agentic AI.',
+    ),
     'securities-wiki': (
         'Securities Wiki',
         'Explore Vietnam’s securities markets, trading workflows, brokerage operations and system architecture, with workshops and practical exercises.',
@@ -167,6 +171,18 @@ for f in wiki_files:
             try: rel=dest.relative_to(ROOT/'wiki').with_suffix('').as_posix()
             except ValueError: continue
             link['href']='__BASE__/wiki/'+quote(rel)+'/'+('#'+anchor if sep else '')
+    for image in soup.select('img[src]'):
+        url = urlsplit(image['src'])
+        if url.scheme or url.netloc or not url.path or url.path.startswith('/'):
+            continue
+        target = (f.parent / url.path).resolve()
+        if not target.is_relative_to(ROOT / 'wiki') or not target.is_file():
+            continue
+        asset_path = Path('assets/wiki') / target.relative_to(ROOT / 'wiki')
+        destination = out / asset_path
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(target, destination)
+        image['src'] = urlunsplit(('', '', '__BASE__/' + quote(asset_path.as_posix()), url.query, url.fragment))
     body = '<div class="wiki-article-body">'+str(soup)+'</div>'
     section, _, article = slug.partition('/')
     if section in wiki_collections:
