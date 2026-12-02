@@ -137,24 +137,24 @@ for name in ('cv', 'who-am-i'):
 entries=[]
 wiki_collections = {
     'solutions-architects-handbook-4e-vi': (
-        'Solutions Architect’s Handbook',
-        'Read the first three chapters in Vietnamese, covering the role of solutions architects, generative and agentic AI, and solution architecture design principles.',
+        'Cẩm nang kiến trúc sư giải pháp',
+        'Tìm hiểu vai trò của kiến trúc sư giải pháp, các nguyên tắc thiết kế hệ thống và ứng dụng AI qua từng chương của Solutions Architect’s Handbook.',
     ),
     'securities-wiki': (
-        'Securities Wiki',
-        'Explore Vietnam’s securities markets, trading workflows, brokerage operations and system architecture, with workshops and practical exercises.',
+        'Thị trường và nghiệp vụ chứng khoán',
+        'Tìm hiểu thị trường chứng khoán Việt Nam, quy trình giao dịch, nghiệp vụ môi giới và kiến trúc hệ thống qua các bài thực hành.',
     ),
     'database-wiki': (
-        'Database Engineering Wiki',
-        'Explore data modeling, transactions, SQL performance, security and database operations, with financial-domain examples and SQL Server labs.',
+        'Kỹ thuật cơ sở dữ liệu',
+        'Học cách mô hình hóa dữ liệu, xử lý giao dịch, tối ưu truy vấn và vận hành cơ sở dữ liệu qua ví dụ tài chính và bài tập SQL Server.',
     ),
     'network-fundamentals-wiki': (
-        'Network Fundamentals Wiki',
-        'Learn networking from the ground up, from IP addressing and routing to Windows Server networking. Includes hands-on labs and review questions.',
+        'Mạng máy tính căn bản',
+        'Học về địa chỉ IP, định tuyến và cấu hình mạng trên Windows Server qua bài thực hành và câu hỏi ôn tập.',
     ),
     'network-security-wiki': (
-        'Network Security Wiki',
-        'Study secure network design, defensive monitoring and hardening, with practical labs and review questions.',
+        'An toàn mạng',
+        'Tìm hiểu cách thiết kế mạng an toàn, giám sát và tăng cường bảo mật hệ thống qua bài thực hành và câu hỏi ôn tập.',
     ),
 }
 wiki_files = sorted(f for f in (ROOT/'wiki').rglob('*') if f.suffix in {'.md', '.sql'})
@@ -222,12 +222,13 @@ for title, slug in sorted(entries, key=lambda entry: entry[1] == 'bat-dau'):
     path = '__BASE__/wiki/' + quote(slug) + '/'
     collection = wiki_collections.get(slug.split('/', 1)[0])
     if collection:
-        label, description = 'Learning path · Vietnamese', collection[1]
+        label, description = 'Lộ trình học', collection[1]
     elif slug == 'bat-dau':
-        label = 'Contributor guide'
-        description = 'Learn how to write, link and publish Wiki articles from Markdown files in this repository.'
+        title = 'Bắt đầu viết bài cho Wiki'
+        label = 'Hướng dẫn đóng góp'
+        description = 'Cách viết bài bằng Markdown, tạo liên kết giữa các trang và đăng bài lên Wiki.'
     else:
-        label, description = 'Wiki article', ''
+        label, description = 'Bài viết', ''
     summary = f'<p class="wiki-card-summary">{html.escape(description)}</p>' if description else ''
     wiki_cards.append(
         '<li class="wiki-index-card">'

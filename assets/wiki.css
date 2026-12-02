@@ -1,6 +1,20 @@
 .wiki-content{font-size:1rem;line-height:1.75;overflow-wrap:anywhere}.wiki-content h1{margin-top:0}.wiki-content h2,.wiki-content h3{margin-top:2em}.wiki-content pre{overflow:auto;padding:1.25rem;background:#f3f4f5;color:#222;border-radius:4px}.wiki-content code{font-family:monospace}.wiki-content table{border-collapse:collapse;width:100%;display:block;overflow:auto}.wiki-content th,.wiki-content td{border:1px solid #ddd;padding:.6rem 1rem;text-align:left}.wiki-content img{max-width:100%;height:auto}.wiki-list{list-style:none;padding:0}.wiki-list li{border-bottom:1px solid #ddd;padding:1rem 0}.wiki-breadcrumb{font-size:.9rem}body{overflow-wrap:break-word}img{max-width:100%}
 
-.post-preview { padding-block: var(--wp--preset--spacing--50); }
+.home-feed { padding-block: 1.25rem 1.5rem; }
+.home-feed h1 { font-size: clamp(1.6rem, 3vw, 2rem); margin: 0 0 0.75rem; }
+.home-feed .wp-block-post-template {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.home-feed .wp-block-post { margin: 0; }
+.post-preview { border-top: 1px solid #d0d7de; padding-top: 0.75rem; }
+.home-feed .post-preview h2 { font-size: 1.25rem !important; line-height: 1.3; margin: 0; }
+.post-preview .wp-block-post-date { margin-top: 0.4rem; }
+.post-preview p { line-height: 1.55; margin: 0.6rem 0 0; }
 
 .wiki-index-main > .wiki-index {
   --wiki-border: #d0d7de;
@@ -86,14 +100,15 @@
   font-size: 1rem;
   line-height: 1.75;
   overflow-wrap: anywhere;
-  padding-block: clamp(1.5rem, 4vw, 3rem);
+  padding-block: 1.25rem 1.5rem;
+  container-type: inline-size;
 }
 
 .about-hero {
   align-items: start;
   display: grid;
-  gap: clamp(1.5rem, 4vw, 3rem);
-  grid-template-columns: minmax(0, 1fr) minmax(10rem, 30%);
+  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1fr) clamp(8rem, 18%, 12rem);
 }
 
 .about-page h1,
@@ -110,11 +125,11 @@
 .about-page p { margin: 0.75rem 0 0; }
 .about-page .about-eyebrow { color: var(--about-muted); font-size: 0.95rem; margin: 0 0 0.65rem; }
 .about-page .about-role { color: var(--about-accent); font-size: 1.15rem; font-weight: 600; }
-.about-page .about-lead { font-size: 1.15rem; margin-top: 1.5rem; }
+.about-page .about-lead { font-size: 1.15rem; margin-top: 0.85rem; }
 .about-intro > p:last-of-type { color: var(--about-muted); }
 .about-portrait { margin: 0; }
 .about-portrait img { border-radius: 0.75rem; display: block; height: auto; width: 100%; }
-.about-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+.about-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
 
 .about-page .about-button {
   background: var(--about-accent);
@@ -131,12 +146,12 @@
 .about-page .about-button-secondary { background: #fff; border-color: var(--about-line); color: var(--about-ink); }
 .about-page a:focus-visible { outline: 2px solid var(--about-accent); outline-offset: 4px; }
 .about-page a:hover { text-decoration: underline; }
-.about-section { border-top: 1px solid var(--about-line); margin-top: 2.5rem; padding-top: 2rem; }
-.about-work-grid { display: grid; gap: 1.5rem 2rem; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 1.5rem; }
+.about-section { border-top: 1px solid var(--about-line); margin-top: 1.25rem; padding-top: 1rem; }
+.about-work-grid { display: grid; gap: 0.75rem 1.5rem; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0.85rem; }
 .about-work-grid p,
 .about-writing > p,
 .about-connect > p { color: var(--about-muted); }
-.about-topics { margin: 1.5rem 0; }
+.about-topics { margin: 0.85rem 0; }
 .about-topics > div { margin-bottom: 1rem; }
 .about-topics dt { font-weight: 600; }
 .about-topics dd { color: var(--about-muted); margin: 0.25rem 0 0; }
@@ -144,9 +159,9 @@
 .about-social-links { display: flex; flex-wrap: wrap; gap: 0.65rem 1.25rem; list-style: none; margin: 1.25rem 0 0; padding: 0; }
 .about-social-links a { color: var(--about-accent); font-weight: 600; }
 
-@media (max-width: 600px) {
+@container (max-width: 32rem) {
   .about-hero { grid-template-columns: minmax(0, 1fr); }
-  .about-portrait { grid-row: 1; max-width: 10rem; }
+  .about-portrait { max-width: 7rem; }
   .about-work-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
