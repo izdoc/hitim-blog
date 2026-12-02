@@ -17,3 +17,7 @@
 4. [Các nguyên tắc thiết kế kiến trúc AI tác nhân](chuong-04-nguyen-tac-ai-tac-nhan/README.md)
 
    Tìm hiểu cách chọn kiến trúc và mức tự chủ cho AI tác nhân, ghi lại quyết định thiết kế, kiểm thử và chuẩn bị vận hành.
+
+5. [Di chuyển lên đám mây và thiết kế kiến trúc đám mây lai](chuong-05-di-chuyen-va-dam-may-lai/README.md)
+
+   Tìm hiểu cách chọn chiến lược di chuyển, lập kế hoạch chuyển đổi và vận hành kiến trúc đám mây lai hoặc đa đám mây.
