@@ -13,3 +13,7 @@
 3. [Các nguyên tắc thiết kế kiến trúc giải pháp](chuong-03-nguyen-tac-thiet-ke-kien-truc/README.md)
 
    Tìm hiểu cách thiết kế hệ thống có khả năng mở rộng, sẵn sàng cao và chịu lỗi, đồng thời cân nhắc hiệu năng, bảo mật và vận hành.
+
+4. [Các nguyên tắc thiết kế kiến trúc AI tác nhân](chuong-04-nguyen-tac-ai-tac-nhan/README.md)
+
+   Tìm hiểu cách chọn kiến trúc và mức tự chủ cho AI tác nhân, ghi lại quyết định thiết kế, kiểm thử và chuẩn bị vận hành.
