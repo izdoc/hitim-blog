@@ -149,3 +149,45 @@
   .about-portrait { grid-row: 1; max-width: 10rem; }
   .about-work-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Shared desktop layout for the navigation and page content. */
+@media (min-width: 64rem) {
+  .wp-site-blocks > .wp-block-group > .wp-block-columns {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: clamp(14rem, 17vw, 17rem) minmax(0, 1fr);
+    column-gap: clamp(1.5rem, 2vw, 2.25rem);
+    margin-inline: auto;
+    max-width: 96rem;
+    padding-inline: clamp(1.5rem, 2.5vw, 3rem);
+  }
+
+  .wp-site-blocks > .wp-block-group > .wp-block-columns > .wp-block-column {
+    min-width: 0;
+    /* The original templates set column padding inline. */
+    padding-inline: 0 !important;
+  }
+
+  .wp-site-blocks main.is-layout-constrained {
+    --wp--style--global--content-size: 100%;
+    --wp--style--global--wide-size: 100%;
+  }
+
+  .wp-site-blocks main > .wiki-index,
+  .wp-site-blocks main .entry-content > .alignwide > .wp-block-group {
+    max-width: none;
+  }
+
+  .wp-site-blocks main .entry-content,
+  .wp-site-blocks main .entry-content > .alignwide {
+    box-sizing: border-box;
+    width: 100%;
+    padding-inline: 0;
+  }
+
+  .wiki-article-body :where(p, ul, ol, blockquote),
+  .about-page .about-section > p,
+  .post-preview > p {
+    max-width: 85ch;
+  }
+}
