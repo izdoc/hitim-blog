@@ -31,19 +31,14 @@ for source in sorted(posts_dir.glob('*.md'), reverse=True):
     posts.append((source, published, path, title[2:].strip(), body))
 
 post_routes = {source: path for source, _, path, _, _ in posts}
-recent_posts = ''.join(
-    f'<li><a class="wp-block-latest-posts__post-title" href="__BASE__/{path}">{html.escape(title)}</a></li>'
-    for _, _, path, title, _ in posts[:5]
-)
 def write(path, text):
     target = out / path
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(text.replace('__BASE__', base).replace('__SITE__', site), encoding='utf-8')
 def site_template(name):
     soup = BeautifulSoup((ROOT / 'templates' / (name + '.html')).read_text(), 'html.parser')
-    for listing in soup.select('.wp-block-latest-posts__list'):
-        listing.clear()
-        listing.append(BeautifulSoup(recent_posts, 'html.parser'))
+    for listing in soup.select('header .wp-block-latest-posts__list'):
+        listing.parent.decompose()
     return soup
 
 def shell(title, body, path, breadcrumb='<a href="__BASE__/wiki/">Wiki</a>', content_lang=None, index_page=False):
