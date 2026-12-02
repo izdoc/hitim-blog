@@ -230,12 +230,24 @@ with ZipFile(ROOT / 'wiki/aws-saa/exams.zip') as exams:
         )
         write(f'wiki/aws-saa/de-{number}/index.html', exam.replace('<body>', '<body>' + navigation, 1))
 
+# Publish the interactive ISTQB course alongside the Markdown collections.
+istqb = ROOT / 'wiki/istqb'
+for asset in ('data.js', 'app.js', 'style.css'):
+    destination = out / 'wiki/istqb' / asset
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(istqb / asset, destination)
+write('wiki/istqb/index.html', (istqb / 'index.html').read_text(encoding='utf-8'))
+entries.append(('ISTQB Foundation Level (CTFL) – Học và luyện thi', 'istqb'))
+
 wiki_cards = []
 for title, slug in sorted(entries, key=lambda entry: entry[1] == 'bat-dau'):
     path = '__BASE__/wiki/' + quote(slug) + '/'
     collection = wiki_collections.get(slug.split('/', 1)[0])
     if collection:
         label, description = 'Lộ trình học', collection[1]
+    elif slug == 'istqb':
+        label = 'Luyện thi'
+        description = 'Học theo chương, ôn thuật ngữ với flashcards và làm đề thi thử có chấm điểm.'
     elif slug == 'bat-dau':
         title = 'Bắt đầu viết bài cho Wiki'
         label = 'Hướng dẫn đóng góp'
