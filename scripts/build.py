@@ -257,11 +257,11 @@ with ZipFile(ROOT / 'wiki/aws-saa/exams.zip') as exams:
         css_start = exam.index('<style>') + len('<style>')
         css_end = exam.index('</style>', css_start)
         light_palette = {
-            '#1c1d1f': '#f5f1e8', '#2d2f31': '#fbf8f2', '#3e4143': '#cfc5b5',
-            '#1a2332': '#eee8dc', '#1a1a2e': '#ebe4d7',
+            '#1c1d1f': '#ffffff', '#2d2f31': '#ffffff', '#3e4143': '#d6d6d6',
+            '#1a2332': '#f7f7f7', '#1a1a2e': '#f4f4f4',
             '#e0e0e0': '#242424', '#d1d5db': '#242424', '#cbd5e1': '#242424',
             '#a0a0a0': '#575757', '#60a5fa': '#24568a', '#e2b714': '#563b14',
-            'rgba(45,47,49,.6)': '#eee8dc',
+            'rgba(45,47,49,.6)': '#f7f7f7',
         }
         css = re.sub(
             '|'.join(re.escape(color) for color in light_palette),
@@ -297,22 +297,22 @@ for title, slug in sorted(entries, key=lambda entry: entry[1] == 'bat-dau'):
     path = '__BASE__/wiki/' + quote(slug) + '/'
     collection = wiki_collections.get(slug.split('/', 1)[0])
     if collection:
-        label, description = 'Lộ trình học', collection[1]
+        description = collection[1]
     elif slug == 'istqb':
-        label = 'Luyện thi'
         description = 'Học theo chương, ôn thuật ngữ với flashcards và làm đề thi thử có chấm điểm.'
+    elif slug == 'aws-saa':
+        title = 'AWS Certified Solutions Architect – Associate'
+        description = 'Luyện đề thi trực tuyến bằng tiếng Việt, kèm đáp án và giải thích.'
     elif slug == 'bat-dau':
         title = 'Bắt đầu viết bài cho Wiki'
-        label = 'Hướng dẫn đóng góp'
         description = 'Cách viết bài bằng Markdown, tạo liên kết giữa các trang và đăng bài lên Wiki.'
     else:
-        label, description = 'Bài viết', ''
-    summary = f'<p class="wiki-card-summary">{html.escape(description)}</p>' if description else ''
+        description = ''
+    summary = f'<p>{html.escape(description)}</p>' if description else ''
     wiki_cards.append(
-        '<li class="wiki-index-card">'
-        f'<p class="wiki-card-label">{html.escape(label)}</p>'
-        f'<h3><a href="{path}">{html.escape(title)}</a></h3>'
-        f'{summary}</li>'
+        '<li class="wiki-index-item">'
+        f'<a class="wiki-index-link" href="{path}">'
+        f'<h2>{html.escape(title)}</h2>{summary}</a></li>'
     )
 wiki_index = (ROOT/'templates/wiki-index.html').read_text(encoding='utf-8')
 shell('Wiki', wiki_index.replace('<!-- WIKI_CARDS -->', ''.join(wiki_cards)), 'wiki/', index_page=True)

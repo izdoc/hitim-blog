@@ -17,79 +17,42 @@
 .post-preview p { line-height: 1.55; margin: 0.6rem 0 0; }
 
 .wiki-index-main > .wiki-index {
-  --wiki-border: #d0d7de;
-  --wiki-muted: #505a65;
-  --wiki-link: #164f96;
-  color: #1f2328;
-  container-type: inline-size;
-  line-height: 1.5;
+  --wiki-border: #e5e7eb;
+  --wiki-muted: #555;
+  --wiki-link: #242424;
+  color: #242424;
+  line-height: 1.55;
   max-width: 72rem;
   overflow-wrap: anywhere;
-  padding-block: 1rem 1.5rem;
+  padding-block: 1.25rem 2rem;
 }
-
-.wiki-index-header {
-  border-bottom: 1px solid var(--wiki-border);
-  margin-bottom: 0.875rem;
-  padding-bottom: 0.75rem;
-}
-
+.wiki-index-header { margin-bottom: 1.25rem; }
 .wiki-index-header h1 {
-  font-size: clamp(1.875rem, 4vw, 2.5rem);
+  font-size: clamp(2rem, 4vw, 2.5rem);
   line-height: 1.2;
   margin: 0;
 }
-
-.wiki-index-header p {
-  color: var(--wiki-muted);
-  margin: 0.25rem 0 0;
-}
-
-.wiki-index-grid {
+.wiki-index-header p { color: var(--wiki-muted); margin: 0.5rem 0 0; }
+.wiki-index-list { list-style: none; margin: 0; padding: 0; }
+.wiki-index-item { border-top: 1px solid var(--wiki-border); }
+.wiki-index-item:last-child { border-bottom: 1px solid var(--wiki-border); }
+.wiki-index-link {
   display: grid;
-  gap: 0.625rem;
-  grid-template-columns: minmax(0, 1fr);
-  list-style: none;
-  margin: 0;
-  padding: 0;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 1.5rem;
+  align-items: start;
+  padding: 1.125rem 0.5rem;
+  color: inherit;
+  text-decoration: none;
 }
-
-@container (min-width: 31rem) {
-  .wiki-index-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.wiki-index-link h2 { font-size: 1.125rem; line-height: 1.5; margin: 0; font-weight: 600; }
+.wiki-index-link p { margin: 0; color: var(--wiki-muted); font-size: 1.0625rem; }
+.wiki-index-link:hover { background: #f7f7f7; }
+.wiki-index-link:hover h2 { text-decoration: underline; text-underline-offset: 0.2em; }
+.wiki-index-link:focus-visible { outline: 2px solid #242424; outline-offset: 2px; }
+@media (max-width: 1000px) {
+  .wiki-index-link { grid-template-columns: minmax(0, 1fr); gap: 0.35rem; }
 }
-
-@container (min-width: 48rem) {
-  .wiki-index-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-
-.wiki-index-card {
-  background: #fbf8f2;
-  border: 1px solid var(--wiki-border);
-  border-radius: 0.625rem;
-  padding: 0.75rem 0.875rem;
-  position: relative;
-}
-
-.wiki-index-card h3 {
-  font-size: 1.0625rem;
-  line-height: 1.3;
-  margin: 0;
-}
-
-.wiki-index-card h3 a { color: var(--wiki-link); }
-.wiki-index-card h3 a::after { content: ""; inset: 0; position: absolute; }
-.wiki-index-card:hover,
-.wiki-index-card:focus-within { border-color: var(--wiki-link); }
-.wiki-index a:focus-visible { outline: 2px solid var(--wiki-link); outline-offset: 3px; }
-
-.wiki-card-label,
-.wiki-card-summary {
-  color: var(--wiki-muted);
-  font-size: 0.9rem;
-}
-
-.wiki-card-label { margin: 0 0 0.2rem; }
-.wiki-card-summary { margin: 0.35rem 0 0; }
 
 .about-page {
   --about-ink: #1f2328;
@@ -213,8 +176,8 @@ body,
 .wp-site-blocks,
 .wp-site-blocks > .wp-block-group,
 .wp-site-blocks main {
-  background-color: #f5f1e8;
-  color: #292722;
+  background-color: #fff;
+  color: #242424;
 }
 .wp-site-blocks {
   --reading-sans: Arial, "Segoe UI", "Helvetica Neue", Roboto, "Liberation Sans", sans-serif;
@@ -240,14 +203,10 @@ body,
 .wiki-content h1 { font-size: clamp(2rem, 4vw, 2.75rem); line-height: 1.2; }
 .wiki-content h2 { font-size: 1.75rem; line-height: 1.3; }
 .wiki-content h3 { font-size: 1.4rem; line-height: 1.4; }
-.wiki-content a,
-.wiki-index-card h3 a { color: #242424; text-underline-offset: 0.15em; }
+.wiki-content a { color: #242424; text-underline-offset: 0.15em; }
 .wiki-breadcrumb { font-family: var(--reading-sans); font-size: 1rem; }
 .wiki-content pre { font-size: 1rem; }
-.wiki-index-header p,
-.wiki-card-summary { font-family: var(--reading-sans); font-size: 1.125rem; }
-.wiki-card-label { font-size: 1rem; }
-.wiki-index-card h3 { font-size: 1.25rem; }
+.wiki-index-header p { font-family: var(--reading-sans); font-size: 1.125rem; }
 @media (max-width: 600px) {
   .wp-site-blocks :is(.wiki-content, .about-page, .entry-content),
   .home-feed .post-preview > p { font-size: 1.125rem; }
@@ -310,33 +269,3 @@ body,
   line-height: 1.4;
 }
 .sidebar-quote-author { display: block; margin-top: 0.15rem; }
-
-/* Warm paper across the site, including imported theme sections and footer. */
-html,
-body,
-.wp-site-blocks,
-.wp-site-blocks > .wp-block-group,
-.wp-site-blocks > .wp-block-group.has-background,
-.wp-site-blocks main,
-.wp-site-blocks footer,
-.wp-site-blocks footer .wp-block-group.has-background {
-  background: #f5f1e8;
-}
-.wiki-index-main > .wiki-index,
-.wp-site-blocks .wiki-content,
-.wp-site-blocks .about-page {
-  color: #292722;
-}
-.wiki-index-card,
-.site-sidebar-toggle,
-.about-page .about-button-secondary {
-  background: #fbf8f2;
-}
-.wiki-content pre,
-.wiki-content :not(pre) > code {
-  background: #ebe4d7;
-  color: #292722;
-}
-.wiki-content th { background: #eee8dc; }
-.wiki-content th,
-.wiki-content td { border-color: #cfc5b5; }
