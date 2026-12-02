@@ -29,3 +29,7 @@
 7. [Các mẫu thiết kế kiến trúc Cloud-Native](chuong-07-cloud-native/README.md)
 
    Tìm hiểu các mẫu serverless, microservices, Saga và kiến trúc hướng sự kiện, cùng cách áp dụng chúng cho ứng dụng đám mây và AI.
+
+8. [Các mẫu thiết kế ứng dụng Agentic AI](chuong-08-agentic-ai/README.md)
+
+   Tìm hiểu cách chọn và kết hợp các mẫu single-agent, multi-agent và workflow orchestration, đồng thời quản lý bộ nhớ, công cụ và độ tin cậy khi triển khai.
