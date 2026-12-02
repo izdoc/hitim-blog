@@ -25,3 +25,7 @@
 6. [Các mẫu thiết kế kiến trúc giải pháp](chuong-06-cac-mau-thiet-ke-kien-truc/README.md)
 
    Tìm hiểu cách áp dụng các mẫu kiến trúc nhiều tầng, SaaS, REST, bộ nhớ đệm và khả năng chịu lỗi vào các bài toán thiết kế thực tế.
+
+7. [Các mẫu thiết kế kiến trúc Cloud-Native](chuong-07-cloud-native/README.md)
+
+   Tìm hiểu các mẫu serverless, microservices, Saga và kiến trúc hướng sự kiện, cùng cách áp dụng chúng cho ứng dụng đám mây và AI.
