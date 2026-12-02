@@ -33,3 +33,7 @@
 8. [Các mẫu thiết kế ứng dụng Agentic AI](chuong-08-agentic-ai/README.md)
 
    Tìm hiểu cách chọn và kết hợp các mẫu single-agent, multi-agent và workflow orchestration, đồng thời quản lý bộ nhớ, công cụ và độ tin cậy khi triển khai.
+
+9. [Các yếu tố cần xem xét về hiệu năng](chuong-09-hieu-nang/README.md)
+
+   Tìm hiểu cách thiết kế, kiểm thử và giám sát hiệu năng, từ lựa chọn compute, storage, database và mạng đến ứng dụng di động và AI.

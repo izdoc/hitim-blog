@@ -12,4 +12,4 @@ Chương 9 tiếp nối các pattern này qua các chủ đề latency, throughp
 
 ---
 
-[Phần trước — Checklist Well-Architected](13-well-architected-checklist.md) · [Mục lục chương](README.md) · [Mục lục sách](../README.md) · Chương tiếp theo — Hiệu năng
+[Phần trước — Checklist Well-Architected](13-well-architected-checklist.md) · [Mục lục chương](README.md) · [Mục lục sách](../README.md) · [Chương tiếp theo — Hiệu năng](../chuong-09-hieu-nang/README.md)
