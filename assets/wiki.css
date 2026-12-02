@@ -166,12 +166,12 @@
 }
 
 /* Shared desktop layout for the navigation and page content. */
-@media (min-width: 64rem) {
+@media (min-width: 782px) {
   .wp-site-blocks > .wp-block-group > .wp-block-columns {
     box-sizing: border-box;
     display: grid;
     grid-template-columns: clamp(11rem, 13vw, 13rem) minmax(0, 1fr);
-    column-gap: clamp(1.5rem, 2vw, 2.25rem);
+    column-gap: clamp(0.875rem, 1.25vw, 1.25rem);
     margin-inline: auto;
     max-width: 96rem;
     padding-inline: clamp(1.5rem, 2.5vw, 3rem);
@@ -267,7 +267,7 @@ body,
 }
 .site-sidebar-toggle:focus-visible { outline: 2px solid #242424; outline-offset: 3px; }
 .site-sidebar-content[hidden] { display: none !important; }
-@media (min-width: 64rem) {
+@media (min-width: 782px) {
   .site-sidebar-collapsed .wp-site-blocks > .wp-block-group > .wp-block-columns {
     grid-template-columns: 2.75rem minmax(0, 1fr);
   }
@@ -279,3 +279,34 @@ body,
 .site-sidebar-collapsed .wp-site-blocks .site-sidebar {
   padding-bottom: 0 !important;
 }
+
+
+@media (min-width: 782px) {
+  /* Override the imported theme's forced centering of constrained blocks. */
+  .wp-site-blocks main.is-layout-constrained > .wiki-content {
+    margin-inline: 0 auto !important;
+  }
+}
+
+.site-sidebar .sidebar-identity {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.4rem 0.5rem;
+  margin-block: 0;
+}
+.sidebar-identity > * { margin: 0; }
+.sidebar-identity .custom-logo { display: block; width: 2rem; height: 2rem; border-radius: 50%; }
+.sidebar-identity .wp-block-site-title {
+  font-size: 1.125rem !important;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.sidebar-identity .wp-block-site-tagline {
+  grid-column: 1 / -1;
+  max-width: 28ch;
+  color: #555;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+.sidebar-quote-author { display: block; margin-top: 0.15rem; }

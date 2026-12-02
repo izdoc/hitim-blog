@@ -74,6 +74,21 @@ def site_template(name):
 
     sidebar = soup.select_one('.wp-site-blocks > .wp-block-group > .wp-block-columns > .wp-block-column')
     sidebar_content = sidebar.find('header')
+    logo = sidebar_content.select_one('.wp-block-site-logo')
+    title = sidebar_content.select_one('.wp-block-site-title')
+    tagline = sidebar_content.select_one('.wp-block-site-tagline')
+    identity = title.parent
+    identity['class'] = ['sidebar-identity']
+    identity.insert(0, logo.extract())
+    spacer = identity.find_previous_sibling(class_='wp-block-spacer')
+    if spacer:
+        spacer.decompose()
+    quote, attribution = tagline.get_text(strip=True).rsplit(' – ', 1)
+    tagline.string = quote
+    author = soup.new_tag('span', attrs={'class': 'sidebar-quote-author'})
+    author.string = '– ' + attribution
+    tagline.append(author)
+
     sidebar_content['id'] = 'site-sidebar-content'
     sidebar_content['class'].append('site-sidebar-content')
     sidebar['class'].append('site-sidebar')
