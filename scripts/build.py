@@ -1,5 +1,6 @@
 """Build the WordPress snapshots and Markdown wiki as a static GitHub Pages site."""
 from datetime import date
+from hashlib import sha256
 from pathlib import Path
 import argparse, shutil, html, re
 from urllib.parse import quote, urlsplit, urlunsplit
@@ -17,6 +18,7 @@ out = ROOT / 'dist'
 if out.exists(): shutil.rmtree(out)
 out.mkdir()
 shutil.copytree(ROOT / 'assets', out / 'assets')
+stylesheet_version = sha256((ROOT / 'assets/wiki.css').read_bytes()).hexdigest()[:12]
 
 posts_dir = ROOT / 'posts'
 posts = []
@@ -67,6 +69,42 @@ def site_template(name):
     else:
         social_list.clear()
         social_list.append(BeautifulSoup("".join(social_items), "html.parser"))
+    stylesheet = soup.select_one('link[href$="/assets/wiki.css"]')
+    stylesheet['href'] += '?v=' + stylesheet_version
+
+    sidebar = soup.select_one('.wp-site-blocks > .wp-block-group > .wp-block-columns > .wp-block-column')
+    sidebar_content = sidebar.find('header')
+    sidebar_content['id'] = 'site-sidebar-content'
+    sidebar_content['class'].append('site-sidebar-content')
+    sidebar['class'].append('site-sidebar')
+
+    toggle = soup.new_tag('button', type='button', hidden=True)
+    toggle.attrs.update({
+        'class': 'site-sidebar-toggle',
+        'aria-controls': 'site-sidebar-content',
+        'aria-expanded': 'true',
+        'aria-label': 'Collapse sidebar',
+    })
+    toggle.string = '‹'
+    sidebar_content.insert_before(toggle)
+
+    script = soup.new_tag('script')
+    script.string = """
+(() => {
+    const toggle = document.querySelector('.site-sidebar-toggle');
+    const content = document.getElementById('site-sidebar-content');
+    toggle.addEventListener('click', () => {
+        const collapsed = toggle.getAttribute('aria-expanded') === 'true';
+        document.body.classList.toggle('site-sidebar-collapsed', collapsed);
+        content.hidden = collapsed;
+        toggle.setAttribute('aria-expanded', String(!collapsed));
+        toggle.setAttribute('aria-label', collapsed ? 'Expand sidebar' : 'Collapse sidebar');
+        toggle.textContent = collapsed ? '›' : '‹';
+    });
+    toggle.hidden = false;
+})();
+"""
+    soup.body.append(script)
     return soup
 
 def shell(title, body, path, breadcrumb='<a href="__BASE__/wiki/">Wiki</a>', content_lang=None, index_page=False):
@@ -242,7 +280,7 @@ with ZipFile(ROOT / 'wiki/aws-saa/exams.zip') as exams:
         exam = exam[:css_start] + css + """
 body, .header h1, .start-screen h2 { color: #242424; }
 .question-text, .answer-text, .explanation-body {
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: Arial, "Segoe UI", "Helvetica Neue", Roboto, sans-serif;
     font-size: 18px;
 }
 """ + exam[css_end:]
