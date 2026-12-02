@@ -21,3 +21,7 @@
 5. [Di chuyển lên đám mây và thiết kế kiến trúc đám mây lai](chuong-05-di-chuyen-va-dam-may-lai/README.md)
 
    Tìm hiểu cách chọn chiến lược di chuyển, lập kế hoạch chuyển đổi và vận hành kiến trúc đám mây lai hoặc đa đám mây.
+
+6. [Các mẫu thiết kế kiến trúc giải pháp](chuong-06-cac-mau-thiet-ke-kien-truc/README.md)
+
+   Tìm hiểu cách áp dụng các mẫu kiến trúc nhiều tầng, SaaS, REST, bộ nhớ đệm và khả năng chịu lỗi vào các bài toán thiết kế thực tế.
