@@ -69,6 +69,8 @@ def site_template(name):
 def shell(title, body, path, breadcrumb='<a href="__BASE__/wiki/">Wiki</a>', content_lang=None, index_page=False):
     soup = site_template('cv')
     soup.title.string = title + ' – Tim Nguyen'
+    if path.startswith('wiki/'):
+        soup.body['class'] = soup.body.get('class', []) + ['wiki-reading']
     main = soup.find('main')
     main.clear()
     if index_page:

@@ -206,3 +206,54 @@
     max-width: 85ch;
   }
 }
+
+/* Warm paper and generous type for the Wiki reading experience. */
+body.wiki-reading {
+  background: #f5f0e6;
+  color: #302d28;
+}
+.wiki-reading .wp-site-blocks,
+.wiki-reading .wp-site-blocks > .wp-block-group,
+.wiki-reading main {
+  background: #f5f0e6;
+}
+.wiki-reading .wiki-content,
+.wiki-reading .wiki-index {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.25rem;
+  line-height: 1.85;
+  color: #302d28;
+}
+.wiki-reading .wiki-content {
+  max-width: 76ch;
+  margin-inline: auto;
+  padding-block: 1.25rem 2rem;
+}
+.wiki-reading .wiki-content h1 {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  line-height: 1.25;
+}
+.wiki-reading .wiki-content h2 { font-size: 1.75rem; line-height: 1.35; }
+.wiki-reading .wiki-content h3 { font-size: 1.4rem; line-height: 1.4; }
+.wiki-reading .wiki-content p { margin-block: 1em; }
+.wiki-reading .wiki-content li { margin-block: 0.35em; }
+.wiki-reading .wiki-content a,
+.wiki-reading .wiki-index a { color: #27566a; }
+.wiki-reading .wiki-breadcrumb { font-size: 1rem; }
+.wiki-reading .wiki-content pre,
+.wiki-reading .wiki-content th { background: #eae3d6; color: #302d28; }
+.wiki-reading .wiki-content code { font-size: 0.9em; }
+.wiki-reading .wiki-content th,
+.wiki-reading .wiki-content td { border-color: #c8bead; }
+.wiki-reading .wiki-index-card {
+  background: #f9f5ed;
+  border-color: #d4cbbb;
+}
+.wiki-reading .wiki-index-card h3 { font-size: 1.35rem; line-height: 1.4; }
+.wiki-reading .wiki-card-summary,
+.wiki-reading .wiki-card-label { font-size: 1.1rem; color: #575044; }
+.wiki-reading .wiki-index-header p { color: #575044; }
+@media (max-width: 600px) {
+  .wiki-reading .wiki-content,
+  .wiki-reading .wiki-index { font-size: 1.125rem; line-height: 1.8; }
+}
