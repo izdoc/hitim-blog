@@ -137,24 +137,24 @@ for name in ('cv', 'who-am-i'):
 entries=[]
 wiki_collections = {
     'solutions-architects-handbook-4e-vi': (
-        'Cẩm nang kiến trúc sư giải pháp',
-        'Tìm hiểu vai trò của kiến trúc sư giải pháp, các nguyên tắc thiết kế hệ thống và ứng dụng AI qua từng chương của Solutions Architect’s Handbook.',
+        'Solutions Architect’s Handbook',
+        'Tìm hiểu vai trò của Solutions Architect, các nguyên tắc thiết kế Solution Architecture và ứng dụng Generative AI, Agentic AI qua từng chương của sách.',
     ),
     'securities-wiki': (
-        'Thị trường và nghiệp vụ chứng khoán',
+        'Securities Wiki',
         'Tìm hiểu thị trường chứng khoán Việt Nam, quy trình giao dịch, nghiệp vụ môi giới và kiến trúc hệ thống qua các bài thực hành.',
     ),
     'database-wiki': (
-        'Kỹ thuật cơ sở dữ liệu',
-        'Học cách mô hình hóa dữ liệu, xử lý giao dịch, tối ưu truy vấn và vận hành cơ sở dữ liệu qua ví dụ tài chính và bài tập SQL Server.',
+        'Database Engineering Wiki',
+        'Tìm hiểu Data Modeling, Transaction, tối ưu SQL, bảo mật và vận hành Database qua ví dụ tài chính và các bài lab SQL Server.',
     ),
     'network-fundamentals-wiki': (
-        'Mạng máy tính căn bản',
-        'Học về địa chỉ IP, định tuyến và cấu hình mạng trên Windows Server qua bài thực hành và câu hỏi ôn tập.',
+        'Network Fundamentals Wiki',
+        'Học từ IP Addressing, Routing đến cấu hình mạng trên Windows Server, kèm các bài lab và câu hỏi ôn tập.',
     ),
     'network-security-wiki': (
-        'An toàn mạng',
-        'Tìm hiểu cách thiết kế mạng an toàn, giám sát và tăng cường bảo mật hệ thống qua bài thực hành và câu hỏi ôn tập.',
+        'Network Security Wiki',
+        'Tìm hiểu thiết kế mạng an toàn, Network Monitoring và System Hardening qua các bài lab và câu hỏi ôn tập.',
     ),
 }
 wiki_files = sorted(f for f in (ROOT/'wiki').rglob('*') if f.suffix in {'.md', '.sql'})
