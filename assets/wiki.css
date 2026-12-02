@@ -63,7 +63,7 @@
 }
 
 .wiki-index-card {
-  background: #fff;
+  background: #fbf8f2;
   border: 1px solid var(--wiki-border);
   border-radius: 0.625rem;
   padding: 0.75rem 0.875rem;
@@ -213,8 +213,8 @@ body,
 .wp-site-blocks,
 .wp-site-blocks > .wp-block-group,
 .wp-site-blocks main {
-  background-color: #fff;
-  color: #242424;
+  background-color: #f5f1e8;
+  color: #292722;
 }
 .wp-site-blocks {
   --reading-sans: Arial, "Segoe UI", "Helvetica Neue", Roboto, "Liberation Sans", sans-serif;
@@ -310,3 +310,33 @@ body,
   line-height: 1.4;
 }
 .sidebar-quote-author { display: block; margin-top: 0.15rem; }
+
+/* Warm paper across the site, including imported theme sections and footer. */
+html,
+body,
+.wp-site-blocks,
+.wp-site-blocks > .wp-block-group,
+.wp-site-blocks > .wp-block-group.has-background,
+.wp-site-blocks main,
+.wp-site-blocks footer,
+.wp-site-blocks footer .wp-block-group.has-background {
+  background: #f5f1e8;
+}
+.wiki-index-main > .wiki-index,
+.wp-site-blocks .wiki-content,
+.wp-site-blocks .about-page {
+  color: #292722;
+}
+.wiki-index-card,
+.site-sidebar-toggle,
+.about-page .about-button-secondary {
+  background: #fbf8f2;
+}
+.wiki-content pre,
+.wiki-content :not(pre) > code {
+  background: #ebe4d7;
+  color: #292722;
+}
+.wiki-content th { background: #eee8dc; }
+.wiki-content th,
+.wiki-content td { border-color: #cfc5b5; }

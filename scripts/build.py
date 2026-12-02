@@ -257,11 +257,11 @@ with ZipFile(ROOT / 'wiki/aws-saa/exams.zip') as exams:
         css_start = exam.index('<style>') + len('<style>')
         css_end = exam.index('</style>', css_start)
         light_palette = {
-            '#1c1d1f': '#ffffff', '#2d2f31': '#ffffff', '#3e4143': '#d6d6d6',
-            '#1a2332': '#f7f7f7', '#1a1a2e': '#f4f4f4',
+            '#1c1d1f': '#f5f1e8', '#2d2f31': '#fbf8f2', '#3e4143': '#cfc5b5',
+            '#1a2332': '#eee8dc', '#1a1a2e': '#ebe4d7',
             '#e0e0e0': '#242424', '#d1d5db': '#242424', '#cbd5e1': '#242424',
             '#a0a0a0': '#575757', '#60a5fa': '#24568a', '#e2b714': '#563b14',
-            'rgba(45,47,49,.6)': '#f7f7f7',
+            'rgba(45,47,49,.6)': '#eee8dc',
         }
         css = re.sub(
             '|'.join(re.escape(color) for color in light_palette),
