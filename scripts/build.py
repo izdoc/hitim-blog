@@ -62,15 +62,16 @@ def site_template(name):
     for listing in soup.select('header .wp-block-latest-posts__list'):
         listing.parent.decompose()
     social_list = soup.select_one("header .wp-block-social-links")
-    social_list.clear()
-    social_list.append(BeautifulSoup("".join(social_items), "html.parser"))
+    if name == "home":
+        social_list.decompose()
+    else:
+        social_list.clear()
+        social_list.append(BeautifulSoup("".join(social_items), "html.parser"))
     return soup
 
 def shell(title, body, path, breadcrumb='<a href="__BASE__/wiki/">Wiki</a>', content_lang=None, index_page=False):
     soup = site_template('cv')
     soup.title.string = title + ' – Tim Nguyen'
-    if path.startswith('wiki/'):
-        soup.body['class'] = soup.body.get('class', []) + ['wiki-reading']
     main = soup.find('main')
     main.clear()
     if index_page:
@@ -224,11 +225,32 @@ for f in wiki_files:
 with ZipFile(ROOT / 'wiki/aws-saa/exams.zip') as exams:
     for number, filename in enumerate(sorted(exams.namelist()), start=1):
         exam = exams.read(filename).decode('utf-8')
+        css_start = exam.index('<style>') + len('<style>')
+        css_end = exam.index('</style>', css_start)
+        light_palette = {
+            '#1c1d1f': '#ffffff', '#2d2f31': '#ffffff', '#3e4143': '#d6d6d6',
+            '#1a2332': '#f7f7f7', '#1a1a2e': '#f4f4f4',
+            '#e0e0e0': '#242424', '#d1d5db': '#242424', '#cbd5e1': '#242424',
+            '#a0a0a0': '#575757', '#60a5fa': '#24568a', '#e2b714': '#563b14',
+            'rgba(45,47,49,.6)': '#f7f7f7',
+        }
+        css = re.sub(
+            '|'.join(re.escape(color) for color in light_palette),
+            lambda match: light_palette[match[0]],
+            exam[css_start:css_end],
+        )
+        exam = exam[:css_start] + css + """
+body, .header h1, .start-screen h2 { color: #242424; }
+.question-text, .answer-text, .explanation-body {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+}
+""" + exam[css_end:]
         navigation = (
             '<nav aria-label="Primary" style="padding:8px 24px">'
-            '<a style="color:white" href="__BASE__/">Trang chủ</a> · '
-            '<a style="color:white" href="__BASE__/wiki/">Wiki</a> · '
-            '<a style="color:white" href="__BASE__/wiki/aws-saa/">Danh sách đề</a></nav>'
+            '<a style="color:#242424" href="__BASE__/">Trang chủ</a> · '
+            '<a style="color:#242424" href="__BASE__/wiki/">Wiki</a> · '
+            '<a style="color:#242424" href="__BASE__/wiki/aws-saa/">Danh sách đề</a></nav>'
         )
         write(f'wiki/aws-saa/de-{number}/index.html', exam.replace('<body>', '<body>' + navigation, 1))
 
