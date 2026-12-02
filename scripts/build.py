@@ -3,6 +3,7 @@ from datetime import date
 from pathlib import Path
 import argparse, shutil, html, re
 from urllib.parse import quote, urlsplit, urlunsplit
+from zipfile import ZipFile
 import markdown
 from bs4 import BeautifulSoup
 ROOT = Path(__file__).resolve().parents[1]
@@ -216,6 +217,18 @@ for f in wiki_files:
     else:
         shell(title, body, path)
         entries.append((title,slug))
+
+# Publish each standalone exam at a stable wiki URL.
+with ZipFile(ROOT / 'wiki/aws-saa/exams.zip') as exams:
+    for number, filename in enumerate(sorted(exams.namelist()), start=1):
+        exam = exams.read(filename).decode('utf-8')
+        navigation = (
+            '<nav aria-label="Primary" style="padding:8px 24px">'
+            '<a style="color:white" href="__BASE__/">Trang chủ</a> · '
+            '<a style="color:white" href="__BASE__/wiki/">Wiki</a> · '
+            '<a style="color:white" href="__BASE__/wiki/aws-saa/">Danh sách đề</a></nav>'
+        )
+        write(f'wiki/aws-saa/de-{number}/index.html', exam.replace('<body>', '<body>' + navigation, 1))
 
 wiki_cards = []
 for title, slug in sorted(entries, key=lambda entry: entry[1] == 'bat-dau'):
