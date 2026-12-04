@@ -34,7 +34,7 @@ def site_template(name):
     for listing in soup.select('header .wp-block-latest-posts__list'):
         listing.parent.decompose()
     credit = soup.footer.find(string=lambda value: value and value.strip() == 'Designed with Tim Nguyen')
-    credit.replace_with('Designed by hitim.blog')
+    credit.replace_with(BeautifulSoup('Designed by <a href="https://hitim.blog">hitim.blog</a>', 'html.parser'))
 
     social_list = soup.select_one("header .wp-block-social-links")
     if social_list:
