@@ -1,13 +1,12 @@
-# Hi Tim — Blog, CV & Markdown Wiki
+# Hi Tim — Markdown Wiki, About & CV
 
-Bản chuyển tĩnh của ba trang thuộc [hitim.blog](https://hitim.blog/), giữ HTML nội dung, bố cục và CSS gốc, bổ sung menu **Wiki**.
+Trang GitHub Pages của [hitim.blog](https://hitim.blog/) mở mục lục **Wiki** ngay tại trang chủ.
 
 | Trang | Đường dẫn |
 |---|---|
-| Home | `/` |
+| Wiki | `/` và `/wiki/` |
 | CV | `/cv/` |
 | About | `/who-am-i/` |
-| Wiki | `/wiki/` |
 
 ## Bật GitHub Pages
 
@@ -18,23 +17,15 @@ Mỗi lần commit vào `main`, workflow dựng lại và triển khai website.
 ## Cấu trúc
 
 ```text
-templates/                 HTML bố cục của Home, CV và About
-posts/                     Bài viết blog bằng Markdown
+templates/                 HTML bố cục của Wiki, CV và About
+posts/                     Bài viết blog Markdown lưu trữ trong repository
 assets/                    CSS, ảnh và font tải từ website gốc
 wiki/                      Các bài Wiki Markdown, hỗ trợ thư mục con
-scripts/build.py           Dựng HTML, bài viết, Recent Posts và Wiki
+scripts/build.py           Dựng các trang HTML của website
 scripts/check.py           Kiểm tra liên kết và tài nguyên cục bộ
 .github/workflows/pages.yml Build và deploy GitHub Pages
 migration-assets.json      Nguồn tài nguyên và các lỗi tải nếu có
 ```
-
-## Thêm bài blog
-
-1. Tạo file `posts/YYYY-MM-DD-ten-bai.md`, ví dụ `posts/2026-12-01-gioi-thieu.md`.
-2. Viết `# Tiêu đề bài` ở dòng đầu, để một dòng trống rồi viết nội dung Markdown.
-3. Commit vào `main`. GitHub Actions dựng trang bài viết và cập nhật danh sách trên Home theo ngày mới nhất. Recent Posts hiển thị tối đa năm bài.
-
-Bài ví dụ có đường dẫn `/2026/12/01/gioi-thieu/`. Có thể liên kết đến bài khác bằng tên file Markdown tương đối. Đặt ảnh trong `assets/` và dùng cú pháp `![Mô tả ảnh](../assets/ten-anh.png)`.
 
 ## Viết Wiki
 
@@ -56,14 +47,13 @@ Mở `http://localhost:8000`. Workflow triển khai dùng gốc của `wiki.hiti
 
 ## Phạm vi chuyển đổi
 
-- Sao chép nội dung công khai của đúng ba URL đã yêu cầu; không viết lại hoặc tóm tắt CV và About.
-- Trang Home hiển thị tóm tắt các bài trong `posts/`. Ba bài đã chuyển giữ đường dẫn ngày và slug gốc. Các bài WordPress khác chưa được nhập.
-- Bổ sung Wiki trống với một bài hướng dẫn. Các kho Wiki cũ chưa được nhập; có thể chép Markdown vào `wiki/` để xuất bản.
+- CV và About dùng HTML từ website gốc.
+- Các bài blog Markdown trong `posts/` được lưu trữ trong repository.
 - Đã bỏ JavaScript theo dõi và thành phần cần máy chủ WordPress (đăng ký email, iframe, chia sẻ động). GitHub Pages chỉ phục vụ nội dung tĩnh.
 - CSS và tài nguyên tải thành công được giữ trong `assets/`. Xem `migration-assets.json` để biết tài nguyên gốc không tải được; các URL đó vẫn được giữ làm nguồn bên ngoài.
 - Website dùng custom domain `wiki.hitim.blog`.
 
-## Sửa ba trang gốc
+## Sửa bố cục trang
 
 Chỉnh file tương ứng trong `templates/`. Giữ `__BASE__` trong liên kết nội bộ để website chạy được dưới `/` lẫn domain riêng. Giữ `__SITE__` cho URL metadata.
 
