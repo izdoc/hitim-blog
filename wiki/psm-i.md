@@ -1,5 +1,21 @@
 # Luyện thi Professional Scrum Master I (PSM I)
 
+## 6 đề luyện tập tiếng Anh
+
+Chế độ **Exam** chấm điểm sau khi nộp bài. Chế độ **Review** cho phép kiểm tra đáp án và xem giải thích ngay sau từng câu. Các đề này đếm thời gian đã làm và dùng mốc tự đánh giá 85%.
+
+| Đề luyện tập | Số câu |
+| --- | ---: |
+| [Practice Test 1](de-1/) | 180 |
+| [Practice Test 2](de-2/) | 181 |
+| [Practice Test 3](de-3/) | 180 |
+| [Practice Test 4](de-4/) | 181 |
+| [Practice Test 5](de-5/) | 180 |
+| [Practice Test 6](de-6/) | 100 |
+| **Tổng cộng** | **1.002** |
+
+## Ôn nhanh bằng tiếng Việt
+
 Ôn Scrum bằng 24 câu tình huống tiếng Việt theo sáu nhóm chủ đề. Chọn một chủ đề, làm bốn câu rồi bấm **Chấm điểm** để xem đáp án và giải thích. Câu chọn nhiều đáp án được tính đúng khi anh chọn đủ các phương án đúng.
 
 <div id="psm-quiz" hidden>

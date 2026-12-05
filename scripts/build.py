@@ -1,7 +1,7 @@
 """Build the WordPress snapshots and Markdown wiki as a static GitHub Pages site."""
 from hashlib import sha256
 from pathlib import Path
-import argparse, shutil, html, re
+import argparse, shutil, html, json, re
 from urllib.parse import quote, urlsplit, urlunsplit
 from zipfile import ZipFile
 import markdown
@@ -251,6 +251,39 @@ body, .header h1, .start-screen h2 { color: #242424; }
         )
         write(f'wiki/aws-saa/de-{number}/index.html', exam.replace('<body>', '<body>' + navigation, 1))
 
+# Publish the six PSM I practice sets with navigation back to the Wiki.
+with ZipFile(ROOT / 'wiki/psm-i/exams.zip') as exams:
+    for number, filename in enumerate(sorted(exams.namelist()), start=1):
+        exam = BeautifulSoup(exams.read(filename).decode('utf-8'), 'html.parser')
+        data_script = exam.select_one('#quiz-data-script')
+        data = json.loads(data_script.string)
+        data['pass_score'] = 85
+        data_script.string.replace_with(json.dumps(data, ensure_ascii=False).replace('<', r'\u003c'))
+
+        exam.select_one('#infoPass').string = '85%'
+        exam.select_one('#infoTime').parent.decompose()
+        script = exam.find_all('script')[-1]
+        script_text, removed = re.subn(
+            r'^  var dur = DATA\.duration[^\n]*\n  document\.getElementById\("infoTime"\)[^\n]*\n',
+            '',
+            script.string,
+            count=1,
+            flags=re.M,
+        )
+        if removed != 1:
+            raise ValueError(f'Could not find the unused duration display in {filename}')
+        script.string.replace_with(
+            script_text.replace('var STORAGE_KEY = "attempts_"', 'var STORAGE_KEY = "psm_i_attempts_"')
+        )
+        navigation = BeautifulSoup(
+            '<nav aria-label="Primary" style="padding:8px 24px">'
+            '<a style="color:white" href="__BASE__/">Wiki</a> · '
+            '<a lang="vi" style="color:white" href="__BASE__/wiki/psm-i/">Danh sách đề PSM I</a></nav>',
+            'html.parser',
+        )
+        exam.body.insert(0, navigation.nav)
+        write(f'wiki/psm-i/de-{number}/index.html', str(exam))
+
 # Publish the interactive ISTQB course alongside the Markdown collections.
 istqb = ROOT / 'wiki/istqb'
 for asset in ('data.js', 'app.js', 'style.css'):
@@ -271,6 +304,8 @@ for title, slug in sorted(entries, key=lambda entry: entry[1] == 'bat-dau'):
     elif slug == 'aws-saa':
         title = 'AWS Certified Solutions Architect – Associate'
         description = 'Luyện đề thi trực tuyến bằng tiếng Việt, kèm đáp án và giải thích.'
+    elif slug == 'psm-i':
+        description = 'Luyện 6 đề tiếng Anh với 1.002 câu, chấm điểm và xem giải thích trực tuyến.'
     elif slug == 'bat-dau':
         title = 'Bắt đầu viết bài cho Wiki'
         description = 'Cách viết bài bằng Markdown, tạo liên kết giữa các trang và đăng bài lên Wiki.'
